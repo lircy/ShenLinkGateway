@@ -1,0 +1,154 @@
+﻿================================================================================
+              ShenLink 第三方组件与许可声明 (THIRD-PARTY-NOTICES)
+================================================================================
+
+深联 (ShenLink) 网关软件在构建产物中使用了下列第三方组件。
+多数组件采用宽松许可 (Apache-2.0 / MIT / zlib), 允许闭源商用, 但要求随产品保留版权与
+许可声明 —— 本文件即为其一, 许可全文见各条给出的地址。
+第 8 条 (HarpoS7 系列) 为 LGPL v3, 属弱著佐权, 除保留声明外还带可替换性与源码获取
+义务, 已在该条中逐项交代。第 12 条 (SysmacSimulator) 为 GPL v3; 第 13 条 (TwinCAT ADS
+客户端库) 为倍福专有组件而非开源库, 其许可与再分发授权随倍福条款另计。
+
+本文件覆盖管理台 (ShenLink.GUI) 与控制台宿主 (ShenLink.Host) 输出目录中出现的全部
+第三方二进制, 序号仅用于查阅。
+
+--------------------------------------------------------------------------------
+1. LibUA —— OPC UA 客户端 / 服务器库
+   用途: 北向 OPC UA 协议实现 (ShenLink.Northbound.OpcUa)
+   来源: 上游 nauful/LibUA, 本机以 net40 目标框架回移植并维护本地修改
+   许可: Apache License 2.0
+   上游地址: https://github.com/nauful/LibUA
+   许可全文: https://github.com/nauful/LibUA/blob/master/LICENSE
+   本地修改声明: 本机版本在 Application 上增加了 SetServerNamespaceArray 钩子
+                 (供网关自定义命名空间数组), 该改动同样按 Apache-2.0 条款发布,
+                 并在 LibUA 源码目录的更新履历中记录。
+
+--------------------------------------------------------------------------------
+2. Net4x.Extensions.* / System.Collections.Immutable (CuteAnt.Extensions)
+   用途: Microsoft.Extensions.* 在 .NET Framework 4.7.2 上的移植版, 提供日志抽象
+         (ILogger)、选项与依赖注入基础设施
+   包含: Net4x.Extensions.Logging, Net4x.Extensions.Logging.Abstractions,
+         Net4x.Extensions.Options, Net4x.Extensions.Primitives,
+         Net4x.Extensions.DependencyInjection, Net4x.Extensions.DependencyInjection.Abstractions,
+         System.Collections.Immutable
+   版本: 2.2.0 / 1.0.3 / 2.1.0
+   许可: Apache License 2.0
+   上游地址: https://github.com/cuteant/CuteAnt.Extensions
+   说明: 这些是 Microsoft.Extensions.* 同源代码的 .NET Framework 移植版; 微软原版组件本身按 MIT 许可发布。
+
+--------------------------------------------------------------------------------
+3. NetFx.System.Buffers (NetFx.Polyfills)
+   用途: System.Buffers 在 .NET Framework 上的补充实现
+   许可: MIT License
+   上游地址: https://github.com/NetFx/NetFx.Polyfills
+   版权声明: Copyright (c) 2024 NetFx.Polyfills
+
+--------------------------------------------------------------------------------
+4. MQTTnet —— MQTT 客户端 / 服务器库
+   用途: 北向 MQTT 协议实现 (ShenLink.Northbound.Mqtt), 兼作本机自检里的 MQTT 代理
+   版本: 4.3.7.1207
+   许可: MIT License
+   上游地址: https://github.com/chkr101/MQTTnet
+   许可全文: https://github.com/chkr101/MQTTnet/blob/master/LICENSE
+   版权声明: Copyright (c) The contributors of MQTTnet
+
+--------------------------------------------------------------------------------
+5. Modbus TCP 从站 —— 未引入第三方组件
+   用途: 北向 Modbus TCP 从站插件 (ShenLink.Northbound.ModbusTcp)
+   实现: 按公开的 Modbus Application Protocol Specification (Modbus 官方公开规范) 自行实现
+         MBAP 组帧、功能码 1/2/3/4/5/6/15/16、异常码 0x01/0x02/0x03/0x04 与
+         16 位寄存器编解码, 未使用任何第三方 Modbus 库, 构建产物未新增外部依赖。
+   说明: Modbus 规范本身由 Modbus Organization 以公开文档形式发布, 不附带需随产品
+         分发的许可文本, 因此本节不构成第三方组件声明, 仅作实现来源留痕。
+
+--------------------------------------------------------------------------------
+6. Newtonsoft.Json —— JSON 序列化
+   用途: S7comm+ 侧的 JSON 读写 (工程与配置对象序列化), 随输出目录分发
+   版本: 13.0.4 (文件版本 13.0.4.30916)
+   许可: MIT License
+   上游地址: https://github.com/JamesNK/Newtonsoft.Json
+   许可全文: 上游仓库根目录的 LICENSE.md
+   版权声明: Copyright (c) James Newton-King 2008
+
+--------------------------------------------------------------------------------
+7. BouncyCastle.Crypto —— 密码学算法库
+   用途: S7comm+ 侧证书与密钥处理 (RSA / AES / SHA 等), 随输出目录分发
+   版本: 1.8.20343.1 (产品版本 1.8.9)
+   许可: MIT License (Bouncy Castle Licence)
+   上游地址: https://github.com/bcgit/bc-csharp
+   许可全文: 上游仓库 crypto 目录下的 LICENSE.md
+   版权声明: Copyright (c) 2000-2020 The Legion of the Bouncy Castle Inc.
+
+--------------------------------------------------------------------------------
+8. HarpoS7Wrapper / HarpoS7Native —— S7comm+ 原生加密通道 (LGPL v3)
+   用途: S7comm+ 南向 TLS 通道与鉴权算法的原生实现, 由托管封装调用
+   组成: HarpoS7Wrapper.dll (托管封装, 1.0.0) 与 HarpoS7Native_x86.dll /
+         HarpoS7Native_x64.dll (原生库, 两种架构随包分发)
+   许可: GNU Lesser General Public License v3.0 (LGPL v3)
+   上游地址: https://github.com/thomas-v2/S7CommPlusDriver (Thomas Wiens)
+             https://github.com/bonk-dev/HarpoS7
+   许可全文: https://www.gnu.org/licenses/lgpl-3.0.txt
+   版权声明: Copyright (c) 2024 Thomas Wiens 及 HarpoS7 贡献者
+   分发形态: 以独立 DLL 形式随包分发, 未与本产品其它代码静态链接、合并或改名;
+             本产品通过 P/Invoke 调用原生导出函数, 接口契约以上游仓库为准。
+   可替换性: 替换这两个 DLL 不需要改动本产品其余部分 —— 驱动侧只依赖上游公开的
+             函数签名 (见 HarpoS7Wrapper 的 P/Invoke 声明), 用户可换用同一接口契约
+             的其它实现。
+   源码获取: 对应完整源码以相同许可发布在上游仓库; 随包分发二进制时, 随包给出上
+             述上游地址作为源码获取途径 (LGPL v3 第 4 条与第 6 条)。
+   本地修改声明: 本仓库对该组件做了本地移植与增强 (新增 s7_set_key_reuse_mode 等
+                 API、单体编译合并、指纹查表修正等), 修改部分同样按 LGPL v3 发布,
+                 逐条记录在 S7CommPlusDriver/更新履历.txt。
+
+--------------------------------------------------------------------------------
+9. OpenSSL —— 原生 TLS 密码学库
+   用途: HarpoS7Native 的 TLS 依赖, 随包分发 libcrypto-3.dll / libssl-3.dll (32 位)
+         与 libcrypto-3-x64.dll / libssl-3-x64.dll (64 位)
+   版本: 3.0.8
+   许可: Apache License 2.0
+   上游地址: https://www.openssl.org/ (源码 https://github.com/openssl/openssl)
+   许可全文: https://www.apache.org/licenses/LICENSE-2.0.txt
+   版权声明: Copyright 1998-2023 The OpenSSL Authors. All rights reserved.
+
+--------------------------------------------------------------------------------
+10. zlib.net —— 压缩算法封装
+   用途: S7comm+ 报文解压 (DEFLATE), 随输出目录分发
+   版本: 1.0.3
+   许可: zlib Licence (zlib/libpng Licence)
+   上游地址: https://github.com/ComponentAce/zlib.net
+   许可全文: 上游仓库根目录的 LICENSE.txt
+   版权声明: Copyright (c) ComponentAce
+
+--------------------------------------------------------------------------------
+11. System.ValueTuple —— ValueTuple 类型补充
+   用途: 为 .NET Framework 4.7.2 补充 System.ValueTuple 类型, 随输出目录分发
+   版本: 4.6.0
+   许可: MIT License
+   上游地址: https://www.nuget.org/packages/System.ValueTuple/
+   许可全文: 随包附带 NuGet 包的 LICENSE.txt
+   版权声明: Copyright (c) .NET Foundation and Contributors
+
+--------------------------------------------------------------------------------
+12. SysmacSimulator / NexSocket —— 欧姆龙 Sysmac 模拟器通讯库
+   用途: 南向 SysmacSim 适配器与 NexSocket 通道 (SysmacSimulator.dll 及 NexSocket_x86.dll /
+         NexSocket_x64.dll), 随输出目录分发
+   许可: GNU General Public License v3 (GPL v3)
+   上游地址: https://github.com/aphyt/omron_sysmac_simulator
+   许可全文: https://www.gnu.org/licenses/gpl-3.0.txt
+   说明: 移植自上游并按 GPL v3 发布适配与修改, 完整源码、原生库与逐条改动记录见仓库
+         SysmacSimulator/ 目录及 更新履历.txt; 以独立 DLL 与原生库形式调用。
+
+--------------------------------------------------------------------------------
+13. TwinCAT.Ads / TcAdsDll —— 倍福 ADS 通讯库
+   用途: 南向 TcAds 适配器 ADS 通讯 (TwinCAT.Ads.dll 及原生 TcAdsDll.dll x86/x64, 随包位于
+         TcAdsNative/x86 与 TcAdsNative/x64 子目录)
+   许可: Beckhoff 专有许可 (非开源, 许可与再分发条件随倍福官方条款另计)
+   上游地址: https://www.beckhoff.com
+   说明: 版权归 Beckhoff Automation 所有, 本产品仅按独立厂商 DLL 引用方式互操作调用, 未修改
+         其代码, 不适用 LGPL 替换/源码条款。对外随产品再分发前须确认倍福再分发授权, 或由客户
+         自备相应 TwinCAT 组件。
+
+--------------------------------------------------------------------------------
+本仓库自研代码 (ShenLink.Core / ShenLink.Drivers.* / ShenLink.Northbound.* / ShenLink.Host.* /
+ShenLink.GUI) 以及随仓库分发的欧姆龙 NJ/NX EtherNet/IP 驱动与从站模拟器 (OmronNjNxEipDriver /
+OmronNjNxEipSimulator), 版权归 深联工业软件 (ShenLink Industrial Software Co., Ltd.) 所有。
