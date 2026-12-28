@@ -17,7 +17,7 @@
 
 Go to the [Releases](../../releases/latest) page and download the all-in-one archive:
 
-- `ShenLinkGateway_v1.0.0_Win_x64.zip` — **complete package**: gateway program + English and Chinese help documents (CHM and PDF) + .NET Framework 4.7.2 runtime installer.
+- `ShenLinkGateway_v1.0.0_Win_x64.zip` — **complete package**: gateway program + English and Chinese help documents (CHM and PDF) + .NET Framework 4.7.2 runtime installer + Beckhoff TwinCAT 3 ADS routing component installer.
 
 Individual help files are also attached on the Releases page if you only need to read the documentation.
 
@@ -32,6 +32,7 @@ After extracting the ZIP, keep the folder structure intact. Layout:
 | `Help\ShenLink_Product_User_Handbook_V1.0_en.pdf` | English user manual (PDF) |
 | `Help\ShenLink_用户宣传手册_V1.0_zh-CN.pdf` | Chinese user manual (PDF) |
 | `Runtime\NDP472-KB4054530-x86-x64-AllOS-ENU.exe` | Microsoft .NET Framework 4.7.2 offline installer (x86/x64) |
+| `Runtime\TC31-ADS-Setup.3.1.4024.71.exe` | Beckhoff TwinCAT 3 ADS routing component installer — required on PCs without TwinCAT runtime installed to communicate with TwinCAT controllers over ADS |
 | `THIRD-PARTY-NOTICES.txt` | Third-party component licenses and notices |
 
 > **Note**: The package ships `ShenLink.GUI.exe` as the host program. A license certificate `App.license` is **not** bundled — the gateway runs in trial mode until you import your own certificate.
@@ -58,7 +59,16 @@ After extracting the ZIP, keep the folder structure intact. Layout:
 
 > **Opening CHM help downloaded from the internet**: Windows marks internet downloads as untrusted, which can cause CHM files to open with a blank "Navigation to the webpage was canceled" page. To fix it: right-click the `.chm` file in Explorer -> **Properties** -> check **Unblock** near the bottom of the General tab -> **OK**, then double-click it again. Always open CHM files from a local folder (not inside a ZIP or on a network share).
 
-### 3. Ports to open on the firewall (for remote clients)
+### 3. Beckhoff TwinCAT 3 (ADS) prerequisite: routing component and route
+
+If you connect to **Beckhoff TwinCAT 3** PLCs:
+
+- The gateway folder already ships Beckhoff's ADS libraries (`TwinCAT.Ads.dll` and bitness-matched `TcAdsNative\x86` / `TcAdsNative\x64` `TcAdsDll.dll`).
+- **PCs without TwinCAT runtime installed**: ADS communication cannot work until you install the Beckhoff ADS routing component. Run **`Runtime\TC31-ADS-Setup.3.1.4024.71.exe`** and restart the PC if the installer asks you to. (PCs that already have TwinCAT runtime installed already have the router.) Beckhoff components are used under Beckhoff's own license terms.
+- **Add an AMS route**: after the routing component is installed, configure an AMS route from this gateway PC to the target TwinCAT controller (and allow the corresponding route on the PLC side, as in standard TwinCAT ADS configuration) so ADS requests and replies can be routed between the local AMS NetId and the target AMS NetId. If the route is missing, connecting by target AMS NetId fails even when TCP port `851` is reachable.
+- On **Devices**, select **Beckhoff TwinCAT 3**, enter the **target AMS NetId** (for example `192.168.0.10.1.1`, not just the plain IP) in **Address**, leave **Port** at `851`, and click **Connect**.
+
+### 4. Ports to open on the firewall (for remote clients)
 
 By default the four northbound services listen on **`127.0.0.1` (loopback only)** so local clients work out of the box. To accept connections from other computers on the network, open **Protocols**, pick the **concrete IP address of the host network card** in "Listen Endpoint" (do not use `127.0.0.1` or `0.0.0.0` for external access), and allow the port in Windows Firewall.
 
@@ -102,7 +112,7 @@ Before importing a certificate, the License page shows **Trial**: up to 10 tags 
 | Siemens S7-1200/1500 (S7comm+) | `102` | Online symbol browsing, optional user/password and TLS; offline `.ap1*`/`.ap2*`/`.zap1*`/`.zap2*` project |
 | CODESYS V3 (TCP / UDP) | `11740` / `1740` | Online symbol browsing, or offline symbol XML; TCP or UDP transport |
 | Omron Sysmac Simulator (NexSocket) | `7000` | Requires offline `.smc2` project to build the tag tree |
-| Beckhoff TwinCAT 3 (ADS) | `851` | Address = AMS NetId; optional offline `.tpy` for fast tree building, or online scan |
+| Beckhoff TwinCAT 3 (ADS) | `851` | Address = target AMS NetId; requires ADS routing component and AMS route (see above); optional offline `.tpy` for fast tree building, or online scan |
 
 ![Devices page: connection parameters and brand selection](assets/en_devices.png)
 
@@ -184,6 +194,7 @@ Open **Protocols**, tick the protocols you want and click **Apply**:
 | `ShenLink.GUI.exe` does not start / runtime prompt appears | Run `Runtime\NDP472-KB4054530-x86-x64-AllOS-ENU.exe` to install .NET Framework 4.7.2. |
 | CHM opens with "Navigation to the webpage was canceled" | Right-click CHM -> Properties -> tick **Unblock** -> OK; open it from a local extracted folder. |
 | PLC connection fails | Verify network reachability to the PLC port (e.g. `44818` / `102`), check port and credentials (or AMS NetId and route for Beckhoff ADS), and inspect **Logs**. |
+| Beckhoff ADS fails on a PC without TwinCAT | Run `Runtime\TC31-ADS-Setup.3.1.4024.71.exe` to install the ADS routing component, add an AMS route between this PC and the PLC, and enter the target AMS NetId (not only the IP) in Address. |
 | Northbound status shows start failure | Port is occupied by another service on this PC (common for `4840` and `1883`). Change the listen port on the Protocols page, click Apply, and check Logs. |
 | Remote OPC UA / MQTT / Modbus / WebSocket client cannot connect | Northbound listen endpoint defaults to `127.0.0.1`. On Protocols, set Listen Endpoint to the host's concrete network-card IP, click Apply, and open the port in Windows Firewall. |
 | Modbus client times out with no exception response | Check Unit ID (default `1`); requests with a mismatched Unit ID are ignored. Also use `0x10` (write multiple registers) for tags wider than 16 bits. |
