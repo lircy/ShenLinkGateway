@@ -6,7 +6,7 @@
 
 **ShenLink Gateway** is an install-free Windows industrial protocol gateway. It collects tag data from major PLC brands (Omron, Rockwell Automation, Inovance, Siemens, CODESYS-based controllers and Beckhoff) over native industrial protocols and makes the data immediately available to SCADA, MES, IT and cloud applications through **OPC UA**, **MQTT**, **Modbus TCP** and **WebSocket / WebSocket Secure**.
 
-- **Product**: ShenLink industrial protocol gateway v1.0.0
+- **Product**: ShenLink industrial protocol gateway v1.0.1
 - **Interface language**: English and Simplified Chinese, switchable live from the top bar
 - **Runtime**: .NET Framework 4.7.2 (offline installer included in the release package)
 - **License**: Trial out of the box; full license certificate (`App.license`) bound to your PC unlocks the limits
@@ -17,7 +17,7 @@
 
 Go to the [Releases](../../releases/latest) page and download the all-in-one archive:
 
-- `ShenLinkGateway_v1.0.0_Win_x64.zip` — **complete package**: gateway program + English and Chinese help documents (CHM and PDF) + .NET Framework 4.7.2 runtime installer + Beckhoff TwinCAT 3 ADS routing component installer.
+- `ShenLinkGateway_v1.0.1_Win_x64.zip` — **complete package**: gateway program + English and Chinese help documents (CHM and PDF) + .NET Framework 4.7.2 runtime installer + Beckhoff TwinCAT 3 ADS routing component installer.
 
 Individual help files are also attached on the Releases page if you only need to read the documentation.
 
@@ -50,7 +50,7 @@ After extracting the ZIP, keep the folder structure intact. Layout:
 
 ### 2. Install (unpack) the gateway
 
-1. Extract `ShenLinkGateway_v1.0.0_Win_x64.zip` to a local folder, for example `D:\ShenLinkGateway`.
+1. Extract `ShenLinkGateway_v1.0.1_Win_x64.zip` to a local folder, for example `D:\ShenLinkGateway`.
    - Avoid extracting into `C:\Program Files` directly: importing a license on the License page saves `App.license` next to the EXE, which requires write permission on that folder. Extracting to a data folder avoids permission prompts.
 2. Do **not** run the program from inside the ZIP archive — extract everything first.
 3. Double-click **`ShenLink.GUI.exe`**.
